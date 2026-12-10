@@ -9,11 +9,12 @@ import com.intellij.openapi.progress.ProgressIndicator;
 import com.intellij.openapi.progress.ProgressManager;
 import com.intellij.openapi.progress.Task;
 import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vfs.LocalFileSystem;
+import com.intellij.openapi.vfs.VfsUtil;
 import com.qujunxian.threxoideaplugin.i18n.ThrexoBundle;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -74,13 +75,13 @@ public final class ArchiveTask extends Task.Backgroundable {
 
     private void refreshAfterRun() {
         try {
-            if (compress) {
-                LocalFileSystem.getInstance().refreshAndFindFileByNioFile(results.get(0).getParent());
-            } else {
-                for (Path directory : results) {
-                    LocalFileSystem.getInstance().refreshAndFindFileByNioFile(directory);
-                }
-            }
+            // 文件刚写完时 FileWatcher 事件可能还没到达，refreshNioFiles 不保证刷新；
+            // markDirtyAndRefresh 会强制重新扫描目录，新压缩包可立即出现在项目视图。
+            List<Path> directories = compress
+                    ? List.of(results.get(0).getParent())
+                    : results;
+            File[] dirs = directories.stream().map(Path::toFile).toArray(File[]::new);
+            VfsUtil.markDirtyAndRefresh(false, false, false, dirs);
         } catch (RuntimeException e) {
             LOG.warn("刷新 VFS 失败", e);
         }
