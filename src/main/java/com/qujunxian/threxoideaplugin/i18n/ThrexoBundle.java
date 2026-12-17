@@ -17,7 +17,7 @@ public final class ThrexoBundle extends DynamicBundle {
     private static final ThrexoBundle INSTANCE = new ThrexoBundle();
 
     private ThrexoBundle() {
-        super(BUNDLE);
+        super(ThrexoBundle.class, BUNDLE);
     }
 
     public static @NotNull String message(
