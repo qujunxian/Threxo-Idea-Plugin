@@ -35,7 +35,7 @@ IntelliJ IDEA 项目视图右键压缩/解压插件，交互对齐 Mac 版 Threx
 
 ## 环境要求
 
-- IntelliJ IDEA 2023.2 – 2024.2（build 232 – 242.*）
+- IntelliJ IDEA 2023.2 及之后版本（since-build 232，不限最高版本，含 2025.2 / build 252+）
 - JDK 17
 
 ## 构建与安装
@@ -45,7 +45,7 @@ IntelliJ IDEA 项目视图右键压缩/解压插件，交互对齐 Mac 版 Threx
 ./gradlew buildPlugin
 ```
 
-产物：`build/distributions/Threxo-Idea-Plugin-1.0.2.zip`
+产物：`build/distributions/Threxo-Idea-Plugin-1.0.3.zip`
 
 安装：`Settings → Plugins → ⚙ → Install Plugin from Disk...`，选择上述 ZIP 后重启 IDE。
 
@@ -84,7 +84,7 @@ A lightweight IntelliJ IDEA plugin that adds **Compress to ZIP** and **Extract H
 - Runs in the background with progress, cancellation, notifications and VFS refresh.
 - UI follows the IDE language (English/Chinese), falling back to the system language if needed.
 
-Requirements: IntelliJ IDEA 2023.2–2024.2, JDK 17.
+Requirements: IntelliJ IDEA 2023.2 or later (no upper bound, including 2025.2 / build 252+), JDK 17.
 
 ```bash
 ./gradlew buildPlugin   # build the plugin ZIP

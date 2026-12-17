@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.qujunxian"
-version = "1.0.2"
+version = "1.0.3"
 
 repositories {
     mavenCentral()
@@ -37,7 +37,8 @@ tasks {
 
     patchPluginXml {
         sinceBuild.set("232")
-        untilBuild.set("242.*")
+        // 不设置 until-build：不限制最高兼容版本，使 252 及之后的新 IDE 版本也可安装
+        untilBuild.set(provider { null })
     }
 
     signPlugin {
